@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#216ac1">
+  <title>Cobrinha Coral</title>
+  <link rel="icon" href="assets/coral-app.png">
+  <link rel="preload" href="assets/pixelify-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="desktop.js"></script>
+</head>
+<body>
+  <div class="desktop" id="desktop">
+    <nav class="shortcuts" aria-label="Atalhos da área de trabalho">
+      <button type="button" data-desk-action="computer"><img src="assets/pc.png" alt=""><span>Meu computador</span></button>
+      <button type="button" data-desk-action="game"><img src="assets/coral-app.png" alt=""><span>Cobrinha Coral</span></button>
+      <button type="button" data-desk-action="scores"><img src="assets/floppy.png" alt=""><span>Recordes</span></button>
+      <button type="button" data-desk-action="help"><img src="assets/manual.png" alt=""><span>Como jogar</span></button>
+    </nav>
+    <div class="window-area">
+      <main id="game-window" class="window" aria-labelledby="game-title">
+        <header class="titlebar">
+          <div class="caption"><img src="assets/coral-app.png" alt=""><span>Cobrinha Coral.exe</span></div>
+          <div class="window-buttons">
+            <button type="button" data-desk-action="minimize" title="Minimizar" aria-label="Minimizar"><i class="min-icon"></i></button>
+            <button type="button" data-desk-action="maximize" title="Maximizar ou restaurar" aria-label="Maximizar ou restaurar" aria-pressed="false"><i class="max-icon"></i></button>
+            <button type="button" data-desk-action="close" title="Fechar janela" aria-label="Fechar janela"><i class="close-icon"></i></button>
+          </div>
+        </header>
+        <div class="window-content">
+          <div class="banner">
+            <h1 id="game-title">Cobrinha <span>Coral</span></h1>
+            <div class="club"><img src="assets/santa-cruz.png" alt="Escudo do Santa Cruz Futebol Clube"><span>Santa Cruz<small>Futebol Clube</small></span></div>
+          </div>
+          <div class="layout">
+            <section class="console" aria-label="Tela do jogo">
+              <div class="glass">
+                <div class="scorebar">
+                  <div><span>Pontos</span><strong id="score">000</strong></div>
+                  <div><span>Recorde</span><strong id="best">000</strong></div>
+                </div>
+                <div class="playfield">
+                  <canvas id="board" width="480" height="280" tabindex="0" aria-label="Guie a cobra-coral até o leão para crescer e marcar um ponto. Use as setas para virar e espaço para pausar.">Seu navegador precisa oferecer suporte a Canvas para jogar.</canvas>
+                  <div class="overlay" id="overlay" hidden><div><strong id="overlay-title"></strong><span id="overlay-text"></span></div></div>
+                </div>
+              </div>
+            </section>
+            <aside class="panel" aria-label="Configurações da partida">
+              <fieldset id="modes"><legend>Tabuleiro</legend>
+                <label class="mode"><input type="radio" name="mode" value="open" checked><span>Campo aberto</span><canvas class="map-icon" id="open-icon" width="48" height="30" aria-hidden="true"></canvas></label>
+                <label class="mode"><input type="radio" name="mode" value="maze"><span>Labirinto</span><canvas class="map-icon" id="maze-icon" width="48" height="30" aria-hidden="true"></canvas></label>
+              </fieldset>
+              <fieldset class="keys"><legend>Controles</legend>
+                <div><span>Virar</span><span class="keyset" aria-label="Setas"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+                <div><span>Pausar</span><kbd>Espaço</kbd></div>
+              </fieldset>
+              <button id="action" class="action" type="button"><i aria-hidden="true"></i><span id="action-label">Jogar</span><kbd id="action-key">Enter</kbd></button>
+              <button id="menu" class="raised" type="button" hidden>Voltar ao menu</button>
+            </aside>
+          </div>
+        </div>
+        <footer class="statusbar"><span><i class="status-led" aria-hidden="true"></i><span id="game-status">Pronto para jogar</span></span><span id="device-label">Campo aberto</span></footer>
+      </main>
+    </div>
+    <div id="start-menu" class="start-menu raised" hidden>
+      <button type="button" data-desk-action="game"><img src="assets/coral-app.png" alt="">Cobrinha Coral</button>
+      <button type="button" data-desk-action="scores"><img src="assets/floppy.png" alt="">Recordes</button>
+      <button type="button" data-desk-action="help"><img src="assets/manual.png" alt="">Como jogar</button>
+    </div>
+    <footer class="taskbar" aria-label="Barra de tarefas">
+      <button id="start" class="raised" type="button" aria-controls="start-menu" aria-expanded="false"><img src="assets/start-pc.png" alt="">Iniciar</button>
+      <div class="task-list"><button id="task-game" class="task-app" type="button" title="Mostrar ou minimizar o jogo"><img src="assets/coral-app.png" alt=""><span>Cobrinha Coral</span></button></div>
+      <div class="tray">
+        <button id="sound" type="button" aria-pressed="false" aria-label="Ativar som"><i class="speaker" aria-hidden="true"></i><span id="sound-label" class="sr">Som desligado</span></button>
+        <time id="desktop-clock" aria-label="Hora local">--:--</time>
+      </div>
+    </footer>
+    <dialog id="desk-dialog" class="window sys-dialog" aria-labelledby="dialog-title">
+      <header class="titlebar"><strong id="dialog-title"></strong><div class="window-buttons"><button type="button" data-desk-action="dismiss" aria-label="Fechar diálogo"><i class="close-icon"></i></button></div></header>
+      <div id="dialog-content"></div>
+      <div class="dialog-actions"><button type="button" data-desk-action="dismiss" class="raised" autofocus>OK</button></div>
+    </dialog>
+  </div>
+  <p id="message" role="status" aria-live="polite" class="sr"></p>
+</body>
+</html>
