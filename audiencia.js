@@ -8,6 +8,7 @@
   const independent = tag.dataset.edicao === 'independente';
   const scope = independent ? 'independente' : 'portal';
   const key = 'slb:estatisticas:v1:' + scope;
+  const pendingKey = key + ':proximo-clique';
   const day = 86400000;
   const game = !!document.querySelector('#game-window');
   const documentary = !!document.querySelector('main section[data-chap]');
@@ -87,8 +88,26 @@
     event('page_view');
     onChapter();
   }
+  // A tag agrupa eventos e uma saída rápida pode descartar o último clique.
+  // Só para navegação interna na mesma aba, concluir na página de destino.
+  function finishNavigation() {
+    if (independent) return;
+    let click;
+    try {
+      const raw = sessionStorage.getItem(pendingKey);
+      if (!raw) return;
+      sessionStorage.removeItem(pendingKey);
+      click = JSON.parse(raw);
+    } catch { return; }
+    if (click?.validade !== expires || click.destino !== current ||
+        !(Date.now() >= click.quando && Date.now() - click.quando < 30000) ||
+        !/^\/[a-z0-9/_.-]*$/i.test(click.origem_pagina) || !/^[a-z_]{1,24}$/.test(click.posicao)) return;
+    event('clique_interno', {
+      origem_pagina: click.origem_pagina, destino: current, posicao: click.posicao
+    });
+  }
   function onClick(e) {
-    if (!active || e.button !== 0) return;
+    if (!active || e.button !== 0 || Date.now() >= expires || e.defaultPrevented) return;
     const a = e.target.closest?.('a[href]');
     if (!a || a.closest('#slb-painel') || !/^https?:$/.test(a.protocol)) return;
     const pos = a.closest('.matches') ? 'busca' : a.closest('.hero') ? 'manchete'
@@ -101,7 +120,19 @@
       return;
     }
     if (documentary && a.hash && a.pathname === location.pathname) return;
-    event('clique_interno', { ...base, destino: pathFor(a) });
+    const destino = pathFor(a);
+    if (!independent && a.pathname !== location.pathname &&
+        (!a.target || a.target === '_self') && !a.hasAttribute('download') &&
+        !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey &&
+        (destino.endsWith('/') || destino.endsWith('.html'))) {
+      try {
+        sessionStorage.setItem(pendingKey, JSON.stringify({
+          ...base, destino, quando: Date.now(), validade: expires
+        }));
+        return;
+      } catch { /* Sem armazenamento disponível, usar o envio normal. */ }
+    }
+    event('clique_interno', { ...base, destino });
   }
   function start() {
     if (active || (!production && !localTest)) return;
@@ -127,6 +158,7 @@
     }
     send('config', id, settings);
     visit();
+    finishNavigation();
     if (!production || document.getElementById('slb-ga4')) return;
     const script = document.createElement('script');
     script.id = 'slb-ga4';
@@ -139,6 +171,7 @@
     window[disabled] = true;
     active = false;
     current = previous = '';
+    try { sessionStorage.removeItem(pendingKey); } catch { /* Armazenamento indisponível. */ }
     // Não emitir pings de recusa. Apagar apenas os cookies desta integração.
     try {
       for (const pair of document.cookie.split(';')) {
