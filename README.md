@@ -2,7 +2,7 @@
 
 [**Jogar Cobrinha Coral no navegador →**](https://caiomoreirapsicanalista-debug.github.io/cobrinha-coral/)
 
-A cobrinha dos celulares dos anos 2000 ganhou as cores do Santa Cruz. Na tela de um computador daquela época, guie a cobra-coral pelos tabuleiros, alcance os pequenos leões e tente superar seu recorde.
+A cobrinha dos celulares dos anos 2000 ganhou listras tricolores. Na tela de um computador daquela época, guie a cobra-coral pelos tabuleiros, alcance os pequenos leões e tente superar seu recorde.
 
 ![Partida no Labirinto. A cobra tricolor e um pequeno leão aparecem no visor verde, dentro de uma janela sobre o papel de parede de céu azul e gramado.](docs/labirinto.jpg)
 

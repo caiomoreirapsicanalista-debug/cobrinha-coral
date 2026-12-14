@@ -89,10 +89,6 @@ button:disabled, fieldset:disabled .mode { cursor: default; }
 .banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 h1 { margin: 0; font: 700 clamp(2.35rem, 3.7vw, 3.22rem)/1 var(--pixel); letter-spacing: -.045em; color: #243240; }
 h1 span { color: #a42a3b; }
-.club { display: flex; align-items: center; gap: 7px; line-height: 1.22; }
-.club img { width: 34px; height: 36px; object-fit: contain; }
-.club span { font-size: .78rem; font-weight: 700; }
-.club small { display: block; color: var(--muted); font-weight: 400; font-size: .69rem; }
 .layout { display: grid; grid-template-columns: minmax(0, 2.52fr) minmax(175px, 1fr); gap: 19px; align-items: start; }
 .console {
   min-width: 0; padding: 3px; border: 1px solid #849580; border-radius: 6px;
@@ -222,8 +218,6 @@ kbd { display: inline-grid; place-items: center; padding: 3px 5px; min-width: 19
   .window-content { padding: 12px; }
   .banner { margin-bottom: 10px; }
   h1 { font-size: clamp(1.85rem, 7.2vw, 2.9rem); }
-  .club img { width: 27px; height: 29px; }
-  .club span { display: none; }
   .layout { grid-template-columns: 1fr; gap: 11px; }
   .panel { display: grid; grid-template-columns: 1.12fr 1fr; gap: 8px 14px; align-items: start; }
   .mode { min-height: 26px; gap: 5px; padding: 3px 4px; font-size: .8rem; }
@@ -251,7 +245,6 @@ kbd { display: inline-grid; place-items: center; padding: 3px 5px; min-width: 19
   .window-content { padding: 8px 12px; }
   .banner { margin-bottom: 7px; }
   h1 { font-size: 1.9rem; }
-  .club img { width: 25px; height: 27px; }
   .layout { grid-template-columns: minmax(0, 1fr) 160px; gap: 12px; }
   .panel { gap: 5px; }
   .mode, .keys > div { min-height: 23px; padding-block: 1px; }
