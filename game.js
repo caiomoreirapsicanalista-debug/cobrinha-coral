@@ -188,6 +188,7 @@
   function start(){
     stop();game=engine.createGame(mode);phase='playing';$('message').textContent='Partida iniciada. '+names[mode]+'.';
     ui();board.focus({preventScroll:true});beep(420,.05);schedule();
+    document.dispatchEvent(new CustomEvent('slb:partida'));
   }
   function pause(){
     if(phase!=='playing')return;
